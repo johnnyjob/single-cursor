@@ -1,12 +1,13 @@
 #pragma once
 
 #include "framework.h"
+#include <atomic>
 
 class MouseHook
 {
 private:
     static HHOOK _hook;
-    static bool _isCursorHidden;
+    static std::atomic<bool> _isCursorHidden;
     static HCURSOR _defaultIBeamCursor;
     
 public:

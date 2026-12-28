@@ -1,8 +1,9 @@
 #include "MouseHook.h"
+#include <atomic>
 #include <memory>
 
 HHOOK MouseHook::_hook = NULL;
-bool MouseHook::_isCursorHidden = false;
+std::atomic<bool> MouseHook::_isCursorHidden { false };
 HCURSOR MouseHook::_defaultIBeamCursor = NULL;
 
 void MouseHook::SetHook()
@@ -99,17 +100,21 @@ bool MouseHook::IsCaretCursor()
 
 void MouseHook::HideCursor()
 {
-    SetSystemCursor(CreateEmptyCursor(), OCR_IBEAM);
-    _isCursorHidden = true;
+    // Atomically check if it was false and set to true in one indivisible operation.
+    // If it was already true, exchange() returns true, and we skip execution.
+    if (!_isCursorHidden.exchange(true))
+    {
+        SetSystemCursor(CreateEmptyCursor(), OCR_IBEAM);
+    }
 }
 
 void MouseHook::ShowCursor()
 {
-    if (_isCursorHidden)
+    // Atomically check if it was true and set to false.
+    if (_isCursorHidden.exchange(false))
     {
         HCURSOR copy = CopyCursor(_defaultIBeamCursor);
         SetSystemCursor(copy, OCR_IBEAM);
-        _isCursorHidden = false;
     }
 }
 
