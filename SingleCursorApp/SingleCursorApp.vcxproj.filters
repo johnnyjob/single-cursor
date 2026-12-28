@@ -48,10 +48,17 @@
     <Image Include="app.ico">
       <Filter>Resource Files</Filter>
     </Image>
+    <Image Include="app-dark.ico">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="icon1.ico">
+      <Filter>Resource Files</Filter>
+    </Image>
   </ItemGroup>
   <ItemGroup>
     <None Include="app.svg">
       <Filter>Resource Files</Filter>
     </None>
+    <None Include="app-dark.svg" />
   </ItemGroup>
 </Project>
